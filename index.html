@@ -7,6 +7,9 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, user-scalable=no"
     />
+    <!-- Force landscape orientation -->
+    <meta name="screen-orientation" content="landscape" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <title>{ AR 8thWall ~ Three.js } Vite App ⚡️</title>
 
     <!-- XR Extras - provides utilities like load screen, almost there, and error handling.
@@ -21,6 +24,39 @@
   </head>
   <body>
     <canvas id="experience"></canvas>
+    
+    <!-- Orientation Warning -->
+    <div id="orientation-warning" class="orientation-warning hidden">
+      <div class="orientation-warning-content">
+        <div class="orientation-icon">📱</div>
+        <h2>Please Rotate Your Device</h2>
+        <p>This app requires landscape (horizontal) orientation</p>
+        <p class="hint">Rotate your phone to continue</p>
+      </div>
+    </div>
+
+    <!-- UI Overlay -->
+    <div id="ar-overlay" class="ar-overlay hidden">
+      <div class="overlay-content">
+        <div class="overlay-row">
+          <span class="label">Status:</span>
+          <span id="tracking-status" class="value">-</span>
+        </div>
+        <div class="overlay-row">
+          <span class="label">Target:</span>
+          <span id="target-name" class="value">-</span>
+        </div>
+        <div class="overlay-row">
+          <span class="label">Distance Estimate (SLAM):</span>
+          <span id="target-distance" class="value">-</span>
+        </div>
+        <div class="overlay-row">
+          <span class="label">Stability:</span>
+          <span id="target-stability" class="value">-</span>
+        </div>
+      </div>
+    </div>
+    
     <script type="module" src="/js/index.js"></script>
   </body>
 </html>

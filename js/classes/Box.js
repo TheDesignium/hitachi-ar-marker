@@ -49,6 +49,26 @@ class _Box {
     this.frameGroup.add(leftEdge)
     this.frameGroup.add(rightEdge)
     
+    // Create spheres above the frame
+    const sphereMaterial = new THREE.MeshNormalMaterial()
+    const sphereRadius = 0.1 // 10cm radius
+    
+    // First sphere - 1 meter above the frame
+    const sphere1 = new THREE.Mesh(
+      new THREE.SphereGeometry(sphereRadius, 32, 32),
+      sphereMaterial
+    )
+    sphere1.position.set(0, 0, 1) // 1 meter up in local Z direction (before rotation)
+    this.frameGroup.add(sphere1)
+    
+    // Second sphere - 1 meter above the first sphere (2 meters above frame)
+    const sphere2 = new THREE.Mesh(
+      new THREE.SphereGeometry(sphereRadius, 32, 32),
+      sphereMaterial
+    )
+    sphere2.position.set(0, 0, 2) // 2 meters up in local Z direction (before rotation)
+    this.frameGroup.add(sphere2)
+    
     // Rotate the frame group so it lies flat (like the image on the floor)
     this.frameGroup.rotateX(-Math.PI / 2)
     

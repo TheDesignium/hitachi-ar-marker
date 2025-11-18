@@ -25,3 +25,156 @@ body {
   width: 100%;
   height: 100%;
 }
+
+/* AR Overlay Styles */
+.ar-overlay {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  pointer-events: none;
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+}
+
+.overlay-content {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 16px 20px;
+  min-width: 200px;
+  max-width: 300px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.overlay-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.overlay-row:last-child {
+  margin-bottom: 0;
+}
+
+.overlay-row .label {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+  margin-right: 16px;
+}
+
+.overlay-row .value {
+  color: #ffffff;
+  font-weight: 600;
+  text-align: right;
+  flex: 1;
+}
+
+#tracking-status {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+#target-name {
+  color: #4fc3f7;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+#target-distance {
+  color: #81c784;
+}
+
+#target-stability {
+  color: #ffb74d;
+}
+
+/* Hide overlay initially */
+.ar-overlay.hidden {
+  display: none;
+}
+
+/* Orientation Warning Styles */
+.orientation-warning {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+}
+
+.orientation-warning.hidden {
+  display: none;
+}
+
+.orientation-warning-content {
+  text-align: center;
+  color: white;
+  padding: 40px;
+  max-width: 400px;
+}
+
+.orientation-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  animation: rotate 2s ease-in-out infinite;
+}
+
+@keyframes rotate {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(90deg);
+  }
+}
+
+.orientation-warning-content h2 {
+  font-size: 24px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.orientation-warning-content p {
+  font-size: 16px;
+  margin-bottom: 8px;
+  opacity: 0.9;
+}
+
+.orientation-warning-content .hint {
+  font-size: 14px;
+  opacity: 0.7;
+  margin-top: 20px;
+  font-style: italic;
+}
+
+/* Force landscape orientation */
+@media screen and (orientation: portrait) {
+  body {
+    overflow: hidden;
+  }
+  
+  #experience {
+    display: none;
+  }
+  
+  .orientation-warning {
+    display: flex !important;
+  }
+}
+
+@media screen and (orientation: landscape) {
+  .orientation-warning {
+    display: none !important;
+  }
+}
